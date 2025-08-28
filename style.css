@@ -1,0 +1,48 @@
+/* Убираем стандартные отступы и задаем высоту */
+body {
+  background-color: rgb(169, 87, 49);
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start; /* чтобы заголовок был сверху */
+    padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Заголовок */
+h1 {
+  margin-top: 20px;
+    display: inline-block;
+  font-size: 2em;
+  opacity: 0; /* начальное состояние невидимости */
+  transform: translateY(-50px); /* начальное смещение вверх */
+  animation: slideDown 2.3s forwards; /* запуск анимации */
+}
+
+/* Стиль для изображения с анимацией */
+img {
+  position: relative;
+  width: 300px; /* или другой размер */
+  animation: slideIn 2s forwards; /* запускаем анимацию */
+}
+
+/* Определение ключевых кадров для анимации */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100vw); /* старт за пределами слева */
+    opacity: 0; /* можно добавить прозрачность для плавности */
+  }
+  to {
+    transform: translateX(0); /* до исходного положения */
+    opacity: 1;
+  }
+}
+/* Ключевые кадры для анимации сверху вниз */
+@keyframes slideDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  }
